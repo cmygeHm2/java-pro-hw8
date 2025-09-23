@@ -1,5 +1,5 @@
 server:
-  context-path: /api/limits
+  context-path: /api/v1/limits
 
 spring:
   datasource:
@@ -29,3 +29,4 @@ settings:
   reset-schedule: "0 0 0 * * ?"
   transaction-check-schedule: "* * * * * ?"
   transaction-commit-waiting-time: "60s"
+  initial-run: false

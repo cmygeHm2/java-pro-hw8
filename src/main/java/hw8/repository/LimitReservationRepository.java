@@ -14,11 +14,3 @@ public interface LimitReservationRepository extends JpaRepository<LimitReservati
     List<LimitReservation> findByCreateTimeIsLessThan(OffsetDateTime threshold);
 
 }
-
-
-
-
-
-
-
-

@@ -64,7 +64,7 @@ public class LimitsService {
     }
 
     @Transactional
-    public void commitReservation(UUID uuid) {
+    public Limit commitReservation(UUID uuid) {
         LimitReservation reservation = limitReservationRepository.findById(uuid).orElseThrow(RecordNotFoundException::new);
         var limitReservationArchive = new LimitReservationArchive();
         limitReservationArchive.setUuid(uuid);
@@ -74,5 +74,6 @@ public class LimitsService {
         limitReservationArchive.setTransactionStatus(TransactionStatusEnum.COMMIT);
         limitReservationArchiveRepository.save(limitReservationArchive);
         limitReservationRepository.delete(reservation);
+        return limitRepository.findById(reservation.getClientId()).orElseThrow();
     }
 }

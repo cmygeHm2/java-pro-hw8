@@ -1,6 +1,7 @@
 package hw8.rest;
 
 import hw8.dto.LimitReservationResponseDto;
+import hw8.dto.LimitResponseDto;
 import hw8.dto.ReservationRequestBody;
 import hw8.service.LimitsService;
 import jakarta.validation.Valid;
@@ -11,7 +12,7 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/api/limits")
+@RequestMapping("/api/v1/limits")
 public class LimitController {
 
     private final LimitsService limitsService;
@@ -23,9 +24,9 @@ public class LimitController {
     }
 
     @PostMapping(value = "/commit/{uuid}")
-    public String commitReservation(@PathVariable(value = "uuid") UUID uuid) {
-        limitsService.commitReservation(uuid);
-        return "ok";
+    public LimitResponseDto commitReservation(@PathVariable(value = "uuid") UUID uuid) {
+        var limit = limitsService.commitReservation(uuid);
+        return new LimitResponseDto(limit.getClientId(), limit.getClientLimit());
     }
 
 }

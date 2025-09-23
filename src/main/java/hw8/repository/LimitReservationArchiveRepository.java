@@ -10,11 +10,3 @@ import java.util.UUID;
 public interface LimitReservationArchiveRepository extends JpaRepository<LimitReservationArchive, UUID> {
 
 }
-
-
-
-
-
-
-
-

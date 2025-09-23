@@ -8,11 +8,3 @@ import org.springframework.stereotype.Repository;
 public interface LimitRepository extends JpaRepository<Limit, Long> {
 
 }
-
-
-
-
-
-
-
-
