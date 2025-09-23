@@ -5,7 +5,3 @@ create table limit_reservation
     sum numeric(18, 2),
     create_time timestamp not null
 );
-
-
-
-
